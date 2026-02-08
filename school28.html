@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>26 school — Shop</title>
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#111827;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --brand:#22c55e;
+      --brand2:#60a5fa;
+      --border:rgba(148,163,184,.18);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 30% -10%, rgba(96,165,250,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.14), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.6);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      max-width:var(--max); margin:0 auto; padding:14px 22px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.9));
+      box-shadow: var(--shadow);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:#06101a;
+      font-size:14px;
+    }
+    .brand span{font-size:18px}
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px; border:1px solid var(--border);
+      border-radius:999px; background: rgba(17,24,39,.55);
+    }
+    .pill input{
+      border:none; outline:none; background:transparent; color:var(--text);
+      width:260px; max-width:46vw; font-size:14px;
+    }
+    .pill small{color:var(--muted)}
+    .actions{display:flex; align-items:center; gap:10px}
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.2s transform, .2s background;
+      display:flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(17,24,39,.8)}
+    .btn.primary{
+      border-color: rgba(34,197,94,.35);
+      background: rgba(34,197,94,.12);
+    }
+    .badge{
+      min-width:22px; height:22px; border-radius:999px;
+      background: rgba(96,165,250,.22);
+      border:1px solid rgba(96,165,250,.35);
+      display:grid; place-items:center;
+      font-size:12px; color:var(--text);
+      padding:0 6px;
+    }
+    .select{
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      outline:none;
+      cursor:pointer;
+    }
+
+    .hero{padding:26px 0 12px; display:grid; gap:18px;}
+    .heroCard{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17,24,39,.8), rgba(17,24,39,.4));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display:grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap:16px;
+      align-items:center;
+    }
+    .hero h1{margin:0 0 8px 0; font-size: clamp(26px, 3.2vw, 42px); line-height:1.05;}
+    .hero p{margin:0; color:var(--muted); max-width:60ch}
+    .tagRow{margin-top:14px; display:flex; flex-wrap:wrap; gap:10px}
+    .tag{
+      padding:8px 10px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(11,15,23,.45);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .heroSide{
+      border:1px solid var(--border);
+      background: rgba(11,15,23,.35);
+      border-radius: var(--radius);
+      padding:16px;
+      display:grid; gap:10px;
+    }
+    .stat{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 12px; border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.45);
+    }
+    .stat b{font-size:14px}
+    .stat span{color:var(--muted); font-size:13px}
+
+    .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding: 10px 0 0;}
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 4;
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,.18);
+      display:flex; flex-direction:column;
+      min-height: 320px;
+    }
+    @media (max-width: 900px){
+      .heroCard{grid-template-columns:1fr}
+      .card{grid-column: span 6}
+    }
+    @media (max-width: 560px){
+      .card{grid-column: span 12}
+      .pill input{width: 170px}
+    }
+    .img{
+      height:150px;
+      background: radial-gradient(220px 120px at 30% 30%, rgba(96,165,250,.35), transparent 60%),
+                  radial-gradient(220px 120px at 70% 70%, rgba(34,197,94,.3), transparent 55%),
+                  linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .img .emoji{font-size:54px; opacity:.95}
+    .img .label{
+      position:absolute; left:12px; top:12px;
+      font-size:12px; color:#0b1220;
+      background: rgba(34,197,94,.9);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+    }
+    .content{padding:14px 14px 12px; display:grid; gap:10px}
+    .titleRow{display:flex; justify-content:space-between; gap:10px; align-items:start;}
+    .titleRow h3{margin:0; font-size:16px; line-height:1.25}
+    .price{font-weight:800; color: #dbeafe}
+    .meta{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(11,15,23,.35);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+    .desc{margin:0; color:var(--muted); font-size:13px; line-height:1.35}
+    .row{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      padding-top:4px;
+    }
+    .qty{
+      display:flex; gap:8px; align-items:center;
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:6px 10px;
+      background: rgba(11,15,23,.35);
+    }
+    .qty button{
+      background:transparent; border:none; color:var(--text);
+      cursor:pointer; font-size:16px; width:24px; height:24px;
+      border-radius:8px;
+    }
+    .qty span{min-width:20px; text-align:center; color:var(--muted); font-size:13px}
+    .add{
+      flex:1;
+      justify-content:center;
+      border-color: rgba(96,165,250,.35);
+      background: rgba(96,165,250,.14);
+    }
+    footer{padding:30px 0 40px; color: var(--muted); text-align:center; font-size:13px;}
+
+    /* Cart Drawer */
+    .drawerOverlay{position:fixed; inset:0; background: rgba(0,0,0,.45); display:none; z-index:40;}
+    .drawer{
+      position:fixed; top:0; right:0;
+      width:min(420px, 92vw);
+      height:100vh;
+      background: rgba(11,15,23,.92);
+      border-left:1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transform: translateX(100%);
+      transition: .25s transform;
+      z-index:50;
+      display:flex; flex-direction:column;
+    }
+    .drawerHeader{padding:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border);}
+    .drawerHeader h2{margin:0; font-size:16px}
+    .drawerBody{padding:14px 16px; overflow:auto; flex:1}
+    .cartItem{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+      background: rgba(17,24,39,.45);
+      display:grid; gap:8px;
+      margin-bottom:10px;
+    }
+    .cartTop{display:flex; justify-content:space-between; gap:10px}
+    .cartTop b{font-size:14px}
+    .cartTop span{color:var(--muted); font-size:13px}
+    .cartActions{display:flex; gap:10px; align-items:center; justify-content:space-between;}
+    .smallBtn{
+      padding:8px 10px; border-radius:999px; cursor:pointer;
+      border:1px solid var(--border);
+      background: rgba(11,15,23,.35);
+      color:var(--text);
+    }
+    .drawerFooter{border-top:1px solid var(--border); padding:14px 16px; display:grid; gap:10px;}
+    .totalRow{display:flex; align-items:center; justify-content:space-between; color:var(--text); font-weight:800;}
+    .muted{color:var(--muted); font-weight:500; font-size:13px}
+
+    /* Checkout Modal */
+    .modalOverlay{
+      position:fixed; inset:0; display:none;
+      background: rgba(0,0,0,.55);
+      z-index:60; place-items:center; padding:18px;
+    }
+    .modal{
+      width:min(520px, 96vw);
+      border:1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(11,15,23,.95);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalHead{padding:14px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;}
+    .modalHead h3{margin:0; font-size:16px}
+    .modalBody{padding:16px; display:grid; gap:12px}
+    .field{display:grid; gap:6px;}
+    .field label{font-size:12px; color:var(--muted)}
+    .field input{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      color: var(--text);
+      outline:none;
+    }
+    .modalFoot{padding:14px 16px; border-top:1px solid var(--border); display:flex; gap:10px;}
+    .grow{flex:1}
+    .success{
+      border:1px solid rgba(34,197,94,.35);
+      background: rgba(34,197,94,.12);
+      padding:12px 14px;
+      border-radius:16px;
+      color: var(--text);
+      display:none;
+    }
+
+    /* RTL support */
+    html[dir="rtl"] body{font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;}
+    html[dir="rtl"] .topbar{direction:rtl}
+    html[dir="rtl"] .brand{flex-direction:row-reverse}
+    html[dir="rtl"] .actions{flex-direction:row-reverse}
+    html[dir="rtl"] .pill{flex-direction:row-reverse}
+    html[dir="rtl"] .img .label{left:auto; right:12px}
+    html[dir="rtl"] .titleRow{flex-direction:row-reverse}
+    html[dir="rtl"] .row{flex-direction:row-reverse}
+    html[dir="rtl"] .drawer{right:auto; left:0; border-left:none; border-right:1px solid var(--border)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">26</div>
+        <span id="siteName">26 school</span>
+      </div>
+
+      <div class="pill" title="Search products">
+        <small>🔎</small>
+        <input id="searchInput" type="text" placeholder="Search clothes or bags..." />
+      </div>
+
+      <div class="actions">
+        <select id="categoryFilter" class="select" aria-label="Category filter">
+          <option value="all">All</option>
+          <option value="clothes">Clothes</option>
+          <option value="bags">Bags</option>
+        </select>
+
+        <button class="btn" id="langToggle" aria-label="Toggle language">
+          🌐 EN / AR
+        </button>
+
+        <button class="btn" id="openCartBtn" aria-label="Open cart">
+          🛒 <span id="cartLabel">Cart</span> <span id="cartCount" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroCard">
+        <div>
+          <h1 id="heroTitle">Welcome to 26 school</h1>
+          <p id="heroDesc">A simple HTML shop website for a school project. Browse items, search, filter by category, add to cart, and checkout.</p>
+          <div class="tagRow">
+            <div class="tag" id="tag1">HTML + CSS + JavaScript</div>
+            <div class="tag" id="tag2">Clothes</div>
+            <div class="tag" id="tag3">Bags</div>
+            <div class="tag" id="tag4">No backend needed</div>
+          </div>
+        </div>
+        <div class="heroSide">
+          <div class="stat"><b id="stat1a">Categories</b><span id="stat1b">Clothes & Bags</span></div>
+          <div class="stat"><b id="stat2a">Cart</b><span id="stat2b">Add / Remove Items</span></div>
+          <div class="stat"><b id="stat3a">Checkout</b><span id="stat3b">Demo Form</span></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="sortLowHigh">Sort: Price Low → High</button>
+        <button class="btn" id="sortHighLow">Sort: Price High → Low</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <div id="productGrid" class="grid" aria-label="Product list"></div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> <span id="footerName">26 school</span> — <span id="footerNote">School Project Demo (Front-end only)</span>
+    </footer>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="drawerOverlay" class="drawerOverlay"></div>
+  <aside id="drawer" class="drawer" aria-label="Shopping cart">
+    <div class="drawerHeader">
+      <h2 id="cartTitle">Cart</h2>
+      <button class="btn" id="closeCartBtn">✖ <span id="closeLabel">Close</span></button>
+    </div>
+    <div class="drawerBody">
+      <div id="cartItems"></div>
+      <p id="emptyCartText" class="muted" style="display:none;">Your cart is empty. Add some items.</p>
+    </div>
+    <div class="drawerFooter">
+      <div class="totalRow">
+        <div id="totalLabel">Total</div>
+        <div id="cartTotal">0 SAR</div>
+      </div>
+      <div class="muted" id="currencyNote">Demo prices in SAR (Saudi Riyal).</div>
+      <button class="btn primary" id="checkoutBtn">Checkout</button>
+      <button class="btn" id="clearCartBtn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="modalOverlay" class="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
+      <div class="modalHead">
+        <h3 id="modalTitle">Checkout (Demo)</h3>
+        <button class="btn" id="closeModalBtn">✖</button>
+      </div>
+      <div class="modalBody">
+        <div class="success" id="successBox">Order placed (demo). No real payment is processed.</div>
+
+        <div class="field">
+          <label for="name" id="nameLabel">Name</label>
+          <input id="name" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="email" id="emailLabel">Email</label>
+          <input id="email" placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label for="address" id="addressLabel">Address</label>
+          <input id="address" placeholder="City, Street, etc." />
+        </div>
+        <div class="field">
+          <label id="summaryLabel">Order Summary</label>
+          <div class="muted" id="orderSummary">—</div>
+        </div>
+      </div>
+      <div class="modalFoot">
+        <button class="btn grow" id="cancelCheckoutBtn">Cancel</button>
+        <button class="btn primary grow" id="placeOrderBtn">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------- Language pack (EN/AR) --------
+    const I18N = {
+      en: {
+        dir: "ltr",
+        siteName: "26 school",
+        searchPh: "Search clothes or bags...",
+        catAll: "All",
+        catClothes: "Clothes",
+        catBags: "Bags",
+        cart: "Cart",
+        heroTitle: "Welcome to 26 school",
+        heroDesc: "A simple HTML shop website for a school project. Browse items, search, filter by category, add to cart, and checkout.",
+        tags: ["HTML + CSS + JavaScript", "Clothes", "Bags", "No backend needed"],
+        stats: [
+          ["Categories","Clothes & Bags"],
+          ["Cart","Add / Remove Items"],
+          ["Checkout","Demo Form"]
+        ],
+        sortLowHigh: "Sort: Price Low → High",
+        sortHighLow: "Sort: Price High → Low",
+        reset: "Reset",
+        footerNote: "School Project Demo (Front-end only)",
+        close: "Close",
+        emptyCart: "Your cart is empty. Add some items.",
+        total: "Total",
+        currencyNote: "Demo prices in SAR (Saudi Riyal).",
+        checkout: "Checkout",
+        clearCart: "Clear Cart",
+        modalTitle: "Checkout (Demo)",
+        name: "Name",
+        email: "Email",
+        address: "Address",
+        orderSummary: "Order Summary",
+        cancel: "Cancel",
+        placeOrder: "Place Order",
+        success: "Order placed (demo). No real payment is processed.",
+        addToCart: "Add to cart",
+        noProducts: "No products found.",
+        remove: "Remove"
+      },
+      ar: {
+        dir: "rtl",
+        siteName: "26 school",
+        searchPh: "ابحث عن ملابس أو حقائب...",
+        catAll: "الكل",
+        catClothes: "ملابس",
+        catBags: "حقائب",
+        cart: "السلة",
+        heroTitle: "مرحباً بك في 26 school",
+        heroDesc: "موقع متجر بسيط لمشروع مدرسي باستخدام HTML. تصفّح المنتجات، ابحث، صفِّ حسب الفئة، أضف للسلة، ثم أكمل الطلب (تجريبي).",
+        tags: ["HTML + CSS + JavaScript", "ملابس", "حقائب", "بدون سيرفر"],
+        stats: [
+          ["الفئات","ملابس وحقائب"],
+          ["السلة","إضافة / حذف المنتجات"],
+          ["الدفع","نموذج تجريبي"]
+        ],
+        sortLowHigh: "ترتيب: السعر من الأقل إلى الأعلى",
+        sortHighLow: "ترتيب: السعر من الأعلى إلى الأقل",
+        reset: "إعادة ضبط",
+        footerNote: "عرض لمشروع مدرسي (واجهة فقط)",
+        close: "إغلاق",
+        emptyCart: "سلتك فارغة. أضف بعض المنتجات.",
+        total: "الإجمالي",
+        currencyNote: "الأسعار تجريبية بالريال السعودي.",
+        checkout: "إتمام الطلب",
+        clearCart: "تفريغ السلة",
+        modalTitle: "إتمام الطلب (تجريبي)",
+        name: "الاسم",
+        email: "البريد الإلكتروني",
+        address: "العنوان",
+        orderSummary: "ملخص الطلب",
+        cancel: "إلغاء",
+        placeOrder: "تأكيد الطلب",
+        success: "تم تسجيل الطلب (تجريبي). لا توجد عملية دفع حقيقية.",
+        addToCart: "أضف للسلة",
+        noProducts: "لا توجد منتجات مطابقة.",
+        remove: "حذف"
+      }
+    };
+
+    // --- Products (bilingual) ---
+    const PRODUCTS = [
+      { id:"c1", category:"clothes", price:55,  emoji:"👕", badge:{en:"New", ar:"جديد"},
+        name:{en:"Classic T-Shirt", ar:"تيشيرت كلاسيكي"},
+        desc:{en:"Soft cotton tee for everyday wear.", ar:"تيشيرت قطني ناعم للاستخدام اليومي."},
+        tags:{en:["Cotton","Unisex"], ar:["قطن","للجميع"]} },
+
+      { id:"c2", category:"clothes", price:120, emoji:"🧥", badge:{en:"Hot", ar:"الأكثر"},
+        name:{en:"Hoodie 26 Edition", ar:"هودي إصدار 26"},
+        desc:{en:"Warm hoodie with a clean look.", ar:"هودي دافئ بتصميم بسيط."},
+        tags:{en:["Fleece","Warm"], ar:["فليس","دافئ"]} },
+
+      { id:"c3", category:"clothes", price:180, emoji:"🧥", badge:{en:"Style", ar:"ستايل"},
+        name:{en:"Denim Jacket", ar:"جاكيت جينز"},
+        desc:{en:"Denim jacket for a casual outfit.", ar:"جاكيت جينز لإطلالة كاجوال."},
+        tags:{en:["Denim","Blue"], ar:["جينز","أزرق"]} },
+
+      { id:"c4", category:"clothes", price:45,  emoji:"🩳", badge:{en:"Deal", ar:"عرض"},
+        name:{en:"Sport Shorts", ar:"شورت رياضي"},
+        desc:{en:"Lightweight shorts for sports.", ar:"شورت خفيف للرياضة."},
+        tags:{en:["Active","Light"], ar:["رياضي","خفيف"]} },
+
+      { id:"c5", category:"clothes", price:95,  emoji:"👗", badge:{en:"Trending", ar:"رائج"},
+        name:{en:"Summer Dress", ar:"فستان صيفي"},
+        desc:{en:"Comfortable dress for warm days.", ar:"فستان مريح لأيام الصيف."},
+        tags:{en:["Casual","Soft"], ar:["كاجوال","ناعم"]} },
+
+      { id:"c6", category:"clothes", price:25,  emoji:"🧦", badge:{en:"Pack", ar:"باكج"},
+        name:{en:"Sneaker Socks (3)", ar:"جوارب (٣)"},
+        desc:{en:"3-pack socks for daily use.", ar:"مجموعة 3 جوارب للاستخدام اليومي."},
+        tags:{en:["3-Pack","Basic"], ar:["٣ قطع","أساسي"]} },
+
+      { id:"b1", category:"bags", price:140, emoji:"🎒", badge:{en:"Best", ar:"أفضل"},
+        name:{en:"School Backpack", ar:"حقيبة مدرسية"},
+        desc:{en:"Perfect backpack for school.", ar:"حقيبة مناسبة للمدرسة."},
+        tags:{en:["Laptop","Large"], ar:["لابتوب","كبيرة"]} },
+
+      { id:"b2", category:"bags", price:60,  emoji:"👜", badge:{en:"Eco", ar:"صديقة للبيئة"},
+        name:{en:"Canvas Tote Bag", ar:"حقيبة قماش"},
+        desc:{en:"Reusable tote for books & shopping.", ar:"حقيبة قابلة لإعادة الاستخدام للكتب والتسوق."},
+        tags:{en:["Canvas","Reusable"], ar:["قماش","قابلة لإعادة الاستخدام"]} },
+
+      { id:"b3", category:"bags", price:85,  emoji:"👜", badge:{en:"Cute", ar:"لطيفة"},
+        name:{en:"Mini Crossbody", ar:"حقيبة كتف صغيرة"},
+        desc:{en:"Small crossbody for essentials.", ar:"حقيبة صغيرة للأشياء الأساسية."},
+        tags:{en:["Mini","Daily"], ar:["صغيرة","يومي"]} },
+
+      { id:"b4", category:"bags", price:210, emoji:"🧳", badge:{en:"Travel", ar:"سفر"},
+        name:{en:"Travel Duffel", ar:"شنطة سفر"},
+        desc:{en:"Durable duffel for weekends.", ar:"شنطة متينة لعطلات نهاية الأسبوع."},
+        tags:{en:["Durable","Large"], ar:["متينة","كبيرة"]} },
+
+      { id:"b5", category:"bags", price:70,  emoji:"💻", badge:{en:"Protect", ar:"حماية"},
+        name:{en:"Laptop Sleeve", ar:"جراب لابتوب"},
+        desc:{en:"Padded sleeve for your laptop.", ar:"جراب مبطن لحماية اللابتوب."},
+        tags:{en:["Padded","Safe"], ar:["مبطن","آمن"]} },
+
+      { id:"b6", category:"bags", price:18,  emoji:"✏️", badge:{en:"Small", ar:"صغير"},
+        name:{en:"Pencil Case", ar:"مقلمة"},
+        desc:{en:"Simple case for stationery.", ar:"مقلمة بسيطة للأدوات المدرسية."},
+        tags:{en:["School","Basic"], ar:["مدرسة","أساسي"]} },
+    ];
+
+    // --- State ---
+    let lang = "en";                 // "en" | "ar"
+    let viewProducts = [...PRODUCTS];
+    const cart = new Map();          // id -> quantity
+
+    // --- Elements ---
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const cartCount = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const emptyCartText = document.getElementById("emptyCartText");
+    const cartLabel = document.getElementById("cartLabel");
+
+    const drawer = document.getElementById("drawer");
+    const drawerOverlay = document.getElementById("drawerOverlay");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    const modalOverlay = document.getElementById("modalOverlay");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const cancelCheckoutBtn = document.getElementById("cancelCheckoutBtn");
+    const placeOrderBtn = document.getElementById("placeOrderBtn");
+    const orderSummary = document.getElementById("orderSummary");
+    const successBox = document.getElementById("successBox");
+
+    // Text nodes to translate
+    const T = {
+      siteName: document.getElementById("siteName"),
+      heroTitle: document.getElementById("heroTitle"),
+      heroDesc: document.getElementById("heroDesc"),
+      tag1: document.getElementById("tag1"),
+      tag2: document.getElementById("tag2"),
+      tag3: document.getElementById("tag3"),
+      tag4: document.getElementById("tag4"),
+      stat1a: document.getElementById("stat1a"),
+      stat1b: document.getElementById("stat1b"),
+      stat2a: document.getElementById("stat2a"),
+      stat2b: document.getElementById("stat2b"),
+      stat3a: document.getElementById("stat3a"),
+      stat3b: document.getElementById("stat3b"),
+      sortLowHigh: document.getElementById("sortLowHigh"),
+      sortHighLow: document.getElementById("sortHighLow"),
+      resetBtn: document.getElementById("resetBtn"),
+      footerName: document.getElementById("footerName"),
+      footerNote: document.getElementById("footerNote"),
+      cartTitle: document.getElementById("cartTitle"),
+      closeLabel: document.getElementById("closeLabel"),
+      totalLabel: document.getElementById("totalLabel"),
+      currencyNote: document.getElementById("currencyNote"),
+      clearCartBtn: document.getElementById("clearCartBtn"),
+      checkoutBtn: document.getElementById("checkoutBtn"),
+      modalTitle: document.getElementById("modalTitle"),
+      nameLabel: document.getElementById("nameLabel"),
+      emailLabel: document.getElementById("emailLabel"),
+      addressLabel: document.getElementById("addressLabel"),
+      summaryLabel: document.getElementById("summaryLabel"),
+      cancelCheckoutBtn: document.getElementById("cancelCheckoutBtn"),
+      placeOrderBtn: document.getElementById("placeOrderBtn"),
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const formatSAR = (n) => `${n.toFixed(0)} SAR`;
+
+    function cartItemCount(){
+      let total = 0;
+      for (const q of cart.values()) total += q;
+      return total;
+    }
+    function cartTotal(){
+      let total = 0;
+      for (const [id, q] of cart.entries()){
+        const p = PRODUCTS.find(x => x.id === id);
+        if (p) total += p.price * q;
+      }
+      return total;
+    }
+
+    function applyLanguage(){
+      const pack = I18N[lang];
+      document.documentElement.lang = lang === "ar" ? "ar" : "en";
+      document.documentElement.dir  = pack.dir;
+
+      // Header / hero / footer
+      document.title = `${pack.siteName} — Shop`;
+      T.siteName.textContent = pack.siteName;
+      T.heroTitle.textContent = pack.heroTitle;
+      T.heroDesc.textContent = pack.heroDesc;
+
+      T.tag1.textContent = pack.tags[0];
+      T.tag2.textContent = pack.tags[1];
+      T.tag3.textContent = pack.tags[2];
+      T.tag4.textContent = pack.tags[3];
+
+      T.stat1a.textContent = pack.stats[0][0];
+      T.stat1b.textContent = pack.stats[0][1];
+      T.stat2a.textContent = pack.stats[1][0];
+      T.stat2b.textContent = pack.stats[1][1];
+      T.stat3a.textContent = pack.stats[2][0];
+      T.stat3b.textContent = pack.stats[2][1];
+
+      T.sortLowHigh.textContent = pack.sortLowHigh;
+      T.sortHighLow.textContent = pack.sortHighLow;
+      T.resetBtn.textContent = pack.reset;
+
+      T.footerName.textContent = pack.siteName;
+      T.footerNote.textContent = pack.footerNote;
+
+      // Search + category + cart
+      searchInput.placeholder = pack.searchPh;
+      cartLabel.textContent = pack.cart;
+
+      categoryFilter.options[0].textContent = pack.catAll;
+      categoryFilter.options[1].textContent = pack.catClothes;
+      categoryFilter.options[2].textContent = pack.catBags;
+
+      // Drawer
+      T.cartTitle.textContent = pack.cart;
+      T.closeLabel.textContent = pack.close;
+      emptyCartText.textContent = pack.emptyCart;
+      T.totalLabel.textContent = pack.total;
+      T.currencyNote.textContent = pack.currencyNote;
+      T.checkoutBtn.textContent = pack.checkout;
+      T.clearCartBtn.textContent = pack.clearCart;
+
+      // Modal
+      T.modalTitle.textContent = pack.modalTitle;
+      T.nameLabel.textContent = pack.name;
+      T.emailLabel.textContent = pack.email;
+      T.addressLabel.textContent = pack.address;
+      T.summaryLabel.textContent = pack.orderSummary;
+      T.cancelCheckoutBtn.textContent = pack.cancel;
+      T.placeOrderBtn.textContent = pack.placeOrder;
+      successBox.textContent = pack.success;
+
+      // Update product grid and cart (so labels switch language)
+      applyFilters();
+      updateCartUI();
+    }
+
+    // --- Render products ---
+    function renderProducts(){
+      const pack = I18N[lang];
+      grid.innerHTML = "";
+
+      if (viewProducts.length === 0){
+        grid.innerHTML = `<div style="grid-column: span 12; color: var(--muted); padding: 10px;">${pack.noProducts}</div>`;
+        return;
+      }
+
+      for (const p of viewProducts){
+        const inCartQty = cart.get(p.id) || 0;
+
+        const card = document.createElement("article");
+        card.className = "card";
+        const badge = p.badge[lang];
+        const name = p.name[lang];
+        const desc = p.desc[lang];
+        const tags = p.tags[lang];
+        const catLabel = (p.category === "clothes") ? pack.catClothes : pack.catBags;
+
+        card.innerHTML = `
+          <div class="img">
+            <div class="label">${badge}</div>
+            <div class="emoji" aria-hidden="true">${p.emoji}</div>
+          </div>
+          <div class="content">
+            <div class="titleRow">
+              <h3>${name}</h3>
+              <div class="price">${formatSAR(p.price)}</div>
+            </div>
+            <div class="meta">
+              <span class="chip">${catLabel}</span>
+              ${tags.map(t => `<span class="chip">${t}</span>`).join("")}
+            </div>
+            <p class="desc">${desc}</p>
+
+            <div class="row">
+              <div class="qty" aria-label="Quantity controls">
+                <button data-act="dec" data-id="${p.id}" title="Decrease">−</button>
+                <span id="qty-${p.id}">${inCartQty}</span>
+                <button data-act="inc" data-id="${p.id}" title="Increase">+</button>
+              </div>
+              <button class="btn add" data-act="add" data-id="${p.id}">
+                ${pack.addToCart}
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    // --- Filtering & sorting ---
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+
+      viewProducts = PRODUCTS.filter(p => {
+        const name = p.name[lang].toLowerCase();
+        const desc = p.desc[lang].toLowerCase();
+        const tags = p.tags[lang].join(" ").toLowerCase();
+
+        const matchesText = name.includes(q) || desc.includes(q) || tags.includes(q);
+        const matchesCat = (cat === "all") || (p.category === cat);
+        return matchesText && matchesCat;
+      });
+
+      renderProducts();
+      updateCartUI(); // keep qty badges in sync
+    }
+
+    // --- Cart UI ---
+    function updateCartUI(){
+      const pack = I18N[lang];
+
+      cartCount.textContent = cartItemCount();
+      cartTotalEl.textContent = formatSAR(cartTotal());
+
+      // Update quantities on product cards
+      for (const p of PRODUCTS){
+        const el = document.getElementById(`qty-${p.id}`);
+        if (el) el.textContent = cart.get(p.id) || 0;
+      }
+
+      // Cart drawer list
+      cartItemsEl.innerHTML = "";
+      const entries = [...cart.entries()].filter(([,q]) => q > 0);
+
+      emptyCartText.style.display = entries.length ? "none" : "block";
+      checkoutBtn.disabled = entries.length === 0;
+
+      for (const [id, q] of entries){
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) continue;
+
+        const item = document.createElement("div");
+        item.className = "cartItem";
+        const itemName = p.name[lang];
+        item.innerHTML = `
+          <div class="cartTop">
+            <b>${p.emoji} ${itemName}</b>
+            <span>${formatSAR(p.price)} × ${q} = ${formatSAR(p.price*q)}</span>
+          </div>
+          <div class="cartActions">
+            <div class="qty">
+              <button data-cart="dec" data-id="${id}">−</button>
+              <span>${q}</span>
+              <button data-cart="inc" data-id="${id}">+</button>
+            </div>
+            <button class="smallBtn" data-cart="remove" data-id="${id}">${pack.remove}</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(item);
+      }
+    }
+
+    function addToCart(id, qty=1){
+      cart.set(id, (cart.get(id) || 0) + qty);
+      if (cart.get(id) <= 0) cart.delete(id);
+      updateCartUI();
+    }
+    function removeFromCart(id){
+      cart.delete(id);
+      updateCartUI();
+    }
+    function clearCart(){
+      cart.clear();
+      updateCartUI();
+    }
+
+    // --- Drawer controls ---
+    function openDrawer(){
+      drawerOverlay.style.display = "block";
+      drawer.style.transform = "translateX(0)";
+    }
+    function closeDrawer(){
+      drawerOverlay.style.display = "none";
+      drawer.style.transform = "translateX(100%)";
+    }
+
+    // --- Modal controls ---
+    function openModal(){
+      const pack = I18N[lang];
+      const total = cartTotal();
+      const items = [...cart.entries()].map(([id,q]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        return p ? `${p.name[lang]} x${q}` : "";
+      }).filter(Boolean);
+
+      orderSummary.textContent = items.length
+        ? `${items.join(" • ")} | ${pack.total}: ${formatSAR(total)}`
+        : "—";
+
+      successBox.style.display = "none";
+      modalOverlay.style.display = "grid";
+    }
+    function closeModal(){ modalOverlay.style.display = "none"; }
+
+    // --- Events ---
+    searchInput.addEventListener("input", applyFilters);
+    categoryFilter.addEventListener("change", applyFilters);
+
+    document.getElementById("sortLowHigh").addEventListener("click", () => {
+      viewProducts = [...viewProducts].sort((a,b) => a.price - b.price);
+      renderProducts(); updateCartUI();
+    });
+    document.getElementById("sortHighLow").addEventListener("click", () => {
+      viewProducts = [...viewProducts].sort((a,b) => b.price - a.price);
+      renderProducts(); updateCartUI();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      categoryFilter.value = "all";
+      viewProducts = [...PRODUCTS];
+      renderProducts(); updateCartUI();
+    });
+
+    // Language toggle
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = (lang === "en") ? "ar" : "en";
+      applyLanguage();
+    });
+
+    // Delegate product card button clicks
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      const act = btn.getAttribute("data-act");
+      if (!id || !act) return;
+
+      if (act === "inc") addToCart(id, 1);
+      if (act === "dec") addToCart(id, -1);
+      if (act === "add") addToCart(id, 1);
+    });
+
+    // Cart drawer buttons
+    openCartBtn.addEventListener("click", () => { updateCartUI(); openDrawer(); });
+    closeCartBtn.addEventListener("click", closeDrawer);
+    drawerOverlay.addEventListener("click", closeDrawer);
+
+    clearCartBtn.addEventListener("click", clearCart);
+
+    cartItemsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      const act = btn.getAttribute("data-cart");
+      if (!id || !act) return;
+
+      if (act === "inc") addToCart(id, 1);
+      if (act === "dec") addToCart(id, -1);
+      if (act === "remove") removeFromCart(id);
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      updateCartUI();
+      if (cartItemCount() === 0) return;
+      openModal();
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelCheckoutBtn.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    placeOrderBtn.addEventListener("click", () => {
+      successBox.style.display = "block";
+      clearCart();
+      orderSummary.textContent = (lang === "ar") ? "تم تفريغ السلة (تجريبي)." : "Cart cleared (demo).";
+    });
+
+    // Initial render
+    applyLanguage();
+
+  </script>
+</body>
+</html>
